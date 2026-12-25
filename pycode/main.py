@@ -4,6 +4,7 @@ import shutil
 import datetime
 import traceback
 from pathlib import Path
+from tkinter import filedialog
 
 current_folder = Path(__file__).parent
 script_path = Path(__file__).resolve()
@@ -20,13 +21,18 @@ default_settings = {
         "pdf": [".pdf"],
         "ppt": [".ppt", ".pptx", ".odp"],
         "exe": [".exe"],
-        "videos": [".mkv", "mp4", ".avi", ".mov", ".webm", ".wmv"], 
+        "compressed": [".zip", ".7z", ".rar", ".tar", ".gz"],
+        "videos": [".mkv", "mp4", ".avi", ".mov", ".webm", ".wmv"],
+        "audios": [".mp3", ".aac", ".m4a", ".ogg", ".opus", ".wma", ".webm", ".ac3", ".dts", 
+                    ".flac", ".m4a", ".wv", ".tta", 
+                    ".wav", ".aif", ".aiff", ".dsd", ".dff", ".dsf",
+                    ".amr", ".gsm", ".dvf", ".vox", ".mid", ".midi", ".cda"],
         },
 
     "path_folder": current_folder
 }
 
-def logs(): # Not finished.gonna make (and learn) it later. 11/11/26
+def logs():
     os.makedirs("logs", exist_ok=True)
     current_day = datetime.date.today()
     current_day += ".txt"
@@ -45,41 +51,21 @@ def improved_organize(folder_path):
     path = Path(folder_path)
     print(f"Current path: {path}")
     for files in path.iterdir():
-        print(files.name)
-        print(files.is_file())
         if files.is_file() and files.resolve() != script_path:
-            file_ext = files.suffix.lower() #i'll figure the next part tmrrow 11/11/26
-            print(file_ext)
+            file_ext = files.suffix.lower()
             for category, extensions in default_settings["extensions"].items():
                 if file_ext in extensions:
                     folder_dest = path / category
                     print(f"moving {files.name} to {folder_dest}")
                     folder_dest.mkdir(exist_ok=True)
                     shutil.move(str(files), str(folder_dest / files.name)) #reminder: add logs
-                    break #why does tis not work. fixed
+                    break
 
 
 print("Maro's File Organizer")   
 while True:
     while True:
-        print("Options:\n1: Change settings (not working aka nothing done)\n2: Start and target folder")
-        option = input("Choose from 1-2. single number. no spaces.\n")
-        if option == "1":
-            print("still on the works mb")
-        elif option == "2":
-            print("Do you wish to target a specific folder or use the one where this file is located?")
-            while True:
-                option = input ("type '1' for choosing a folder. type '2' to use this file's location.")
-                if option == "1":
-                    print("i might work on this next")
-                elif option == "2":
-                    print("E")
-                    try:
-                        improved_organize(current_folder)
-                    except Exception:
-                        traceback.print_exc()
-                        input("press enter to close")
-                else:
-                    print("its 1 OR 2 bro")
-        else:
-            print("Wrong")
+        option = input("press enter to choose the folder\n")
+        folder = filedialog.askdirectory(title="choose a folder")
+        print(f"path chosen: {folder}")
+        improved_organize(folder)

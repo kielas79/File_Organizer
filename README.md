@@ -9,15 +9,13 @@ organize files with default settings.
 ## Getting Started   
 
 ### Dependencies
-* python cuz executable is not working (i'm using python 3.15.2)   
+* be able to run .exe files   
 
 ### Installing
-* install the main.py file and place it in a folder where you want to organize files   
+* install the main.exe file and choose the folder dest where you want it to work   
 
 
 ## What's next:   
 (to do list)   
-* save file where its located (not sure about this one) 
 * logs in a folder called "logs". Logs organized by date y/m/d   
-* choosing folder destination
 :)
